@@ -14,6 +14,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = {"ja": ROOT / "index.html", "en": ROOT / "en.html"}
 EN_SPLIT = "---en---"
+MEDIA_RE = re.compile(r"!\[([^\]]*)\]\((images/[\w./]+\.mp4)\)$")
 LINK_RE = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")
 
 
@@ -89,6 +90,26 @@ def links_html(rows):
     return f'<div class="nlinks">{anchors}</div>' if anchors else ""
 
 
+def pop_media(lines, where):
+    """動画の行を抜き出して (残りの行, HTML) を返す"""
+    rest, out = [], ""
+    for ln in lines:
+        m = MEDIA_RE.match(ln)
+        if not m:
+            if ln.startswith("!["):
+                raise ContentError(f"{where}: 動画の行は ![説明](images/ファイル名.mp4) と書いてください")
+            rest.append(ln)
+            continue
+        src = m.group(2)
+        if not (ROOT / src).exists():
+            raise ContentError(f"{where}: {src} がありません（images フォルダに上げてください）")
+        still = src[:-4] + ".webp"
+        poster = f' poster="{still}"' if (ROOT / still).exists() else ""
+        out += (f'<video class="nvideo" src="{src}"{poster} width="720" height="720" controls muted loop playsinline '
+                f'preload="none" aria-label="{html.escape(m.group(1), quote=True)}"></video>')
+    return rest, out
+
+
 # ---------- rendering ----------
 def render_news(blocks, lang):
     lis = []
@@ -100,11 +121,12 @@ def render_news(blocks, lang):
         lines = b["ja"] if lang == "ja" else b["en"]
         if lang == "en" and not lines:
             continue
+        lines, video = pop_media(lines, where)
         title, paras, links = split_body(lines, where + (" の英語部分" if lang == "en" else ""))
         body = "".join(f"<p>{inline(p)}</p>" for p in paras)
         chip = f'<span class="ncat">{html.escape(cat)}</span>' if cat else ""
         lis.append(f'      <li><time>{html.escape(date)}</time><div>{chip}'
-                   f'<div class="t">{inline(title)}</div>{body}{links_html(links)}</div></li>')
+                   f'<div class="t">{inline(title)}</div>{body}{links_html(links)}</div>{video}</li>')
     return '<ul class="news">\n' + "\n".join(lis) + "\n    </ul>"
 
 

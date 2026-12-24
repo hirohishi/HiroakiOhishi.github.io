@@ -27,9 +27,9 @@ Inside the nucleus, DNA is folded and constantly moving. Where is a gene, when i
 
 ## Image Processing
 顕微鏡画像を、速く、同じ基準で見やすくする
-厚みのある試料の顕微鏡画像には、ピントの合っていない部分の光がぼんやりと重なります。この背景を取り除く既存の手法（Dark sectioning）を GPU で高速化し、ひとつの実験のすべての画像を同じ基準で処理できるようにしたツール darksec を公開しています。
-[GitHub](https://github.com/hirohishi/darksec)
+厚みのある試料の顕微鏡画像には、ピントの合っていない部分の光がぼんやりと重なります。この背景を取り除く既存の手法（Dark sectioning）を GPU で高速化し、ひとつの実験のすべての画像を同じ基準で処理できるようにしたツール darksec を公開しています。さらに、細胞の中の RNA を1分子ずつ示す輝点を、手作業の見本なしで生画像から直接見つける autoSpot3D も開発しました。
+[GitHub](https://github.com/hirohishi/darksec) [プレプリント](https://biorxiv.org/content/10.64898/2026.12.21.775952v1)
 ---en---
 Faster, consistent processing of microscope images
-Images of thick samples carry a haze of out-of-focus light. We have released darksec, a tool that runs an existing background-removal method (Dark sectioning) on the GPU and processes every image of an experiment with one common calibration.
-[GitHub](https://github.com/hirohishi/darksec)
+Images of thick samples carry a haze of out-of-focus light. We have released darksec, a tool that runs an existing background-removal method (Dark sectioning) on the GPU and processes every image of an experiment with one common calibration. We have also developed autoSpot3D, which finds the spots marking single RNA molecules directly in raw images, with no manual labels.
+[GitHub](https://github.com/hirohishi/darksec) [Preprint](https://biorxiv.org/content/10.64898/2026.12.21.775952v1)

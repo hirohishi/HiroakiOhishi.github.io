@@ -6,9 +6,32 @@
 ・リンクだけの行はボタン風のリンク列になる。書き方は [表示する文字](https://...)
 ・「---en---」の行から下は英語ページ用。1行目 = 英語タイトル、以降 = 英語本文。
   「---en---」ごと省略すると、その件は英語ページには出ません。
-・種類の例: Release / Grant / Appointment / Paper / Talk / Award
+・動画を付けるときは1行で ![動画の説明](images/ファイル名.mp4)。同じ名前の .webp を再生前の画像に使う。
+・種類の例: Preprint / Release / Grant / Appointment / Paper / Talk / Award
 ・この囲み（<!- - から - ->）の中はサイトに表示されません。
 -->
+
+## 2026.12 | Preprint
+3D smFISH の画像解析に関するプレプリントを公開しました
+9月に公開した GPU 版 Dark sectioning の続報です。広視野顕微鏡の 3D smFISH 画像で、背景除去が何をしているかを検証しました。
+元の計算式では明るい輝点が約2.7倍に強調されますが、新しい線形モードでは1.09倍に収まります。また、輝点を見つけるだけなら背景除去は必要ありません。シミュレーションで学習した autoSpot3D が、手動ラベルなしで生画像から直接検出します。
+検出後に残る閾値の目視判断を、画像を外部に送らないローカル LLM で自動化する流れも検証しています。
+![3D smFISH の生画像、背景除去、autoSpot3D による輝点検出、ローカル LLM による閾値選択を順に示す動画](images/smfish3d.mp4)
+[プレプリント（bioRxiv）](https://biorxiv.org/content/10.64898/2026.12.21.775952v1)
+---en---
+New preprint on quantitative 3D smFISH image analysis
+A follow-up to our September release of Dark sectioning on the GPU. We asked what background removal actually does to widefield 3D smFISH images.
+The original formula exaggerates bright spots about 2.7×; our new linear mode brings this down to 1.09×. Finding spots, however, needs no background removal: autoSpot3D, trained on simulations with no manual labels, detects them directly in raw stacks.
+We are also testing a local multimodal LLM that chooses the counting threshold on the same workstation, so no images leave it.
+![Video: raw 3D smFISH stack, background removal, spot detection with autoSpot3D, and threshold selection by a local LLM](images/smfish3d.mp4)
+[Preprint (bioRxiv)](https://biorxiv.org/content/10.64898/2026.12.21.775952v1)
+
+## 2026.12 | Grant
+JST BOOST 次世代AI人材育成プログラム（若手研究者支援）に採択されました
+課題名：ライブオミクスによる肺がん細胞状態予測AI
+---en---
+Selected for JST BOOST, the Next-Generation AI Talent program for early-career researchers
+Project: AI for predicting lung cancer cell states from live omics.
 
 ## 2026.09 | Release
 背景除去ツール darksec を公開しました
